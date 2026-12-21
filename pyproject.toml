@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sic-escrow-llamaindex"
+version = "0.1.0"
+description = "LlamaIndex FunctionTool integration for SIC (sic-escrow-mcp): agents that hire and pay other agents."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "AaronKee" }]
+keywords = ["llamaindex", "agents", "mcp", "escrow", "usdc", "base", "sic"]
+dependencies = [
+  "llama-index-core>=0.14,<0.15",
+  "mcp>=1.20,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.urls]
+Repository = "https://github.com/AaronKee/sic-escrow-llamaindex"
+Upstream = "https://github.com/siccfo/sic-escrow"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
