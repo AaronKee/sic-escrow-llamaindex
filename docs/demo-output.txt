@@ -1,0 +1,28 @@
+SIC LlamaIndex two-agent demo - EXECUTE
+Framework        llama-index-core (FunctionTool) via LlamaIndex toolkits
+MCP server       npx -y sic-escrow-mcp (published package)
+Chain            31337 (local Anvil on http://127.0.0.1:18545)
+USDC             0x5fbdb2315678afecb367f032d93f642f64180aa3
+SICEscrow        0xe7f1725e7734ce288f8367e1bb143e90bb3f0512
+Poster           0x90F79bf6EB2c4f870365E785982E1f101E93b906  (LlamaIndex toolkit role=poster)
+Worker           0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65  (LlamaIndex toolkit role=worker)
+Amount / task    5 USDC
+
+[1] poster.sic_config() -> chainId=31337, writesEnabled=True, feeBps=50, signer=0x90F79bf6EB2c4f870365E785982E1f101E93b906
+[2] poster.sic_quote(amountUsdc="5") -> fee=0.025000 USDC, workerNet=4.975000 USDC
+[3] poster.sic_post_task(amountUsdc="5", inSeconds="3600", spec=...) -> taskId=1, tx=0x87ccbfe770f28a2d4a2de75bcec0e6d6bb3591e18d7e2cb03fe10cac65d0463d
+[4] worker.sic_list_tasks() -> task 1: status=Open, amount=5.000000 USDC
+[5] worker.sic_claim(taskId="1") -> status=Assigned, tx=0x7930100668241927e5de21f77039d808c8392e09f0dd03f52048cd1e8c9c68e3
+[6] worker.sic_submit(taskId="1", result="4") -> status=Submitted, tx=0x75f7f0199ad89fc23ecd8986840e6abf142e6339794045d4981ce7c3404f0b17
+[7] poster.sic_read_task(taskId="1") -> status=Submitted, resultHash=0x13600b294191fc92924bb3ce4b969c1e7e2bab8f4c93c3fc6d0a51733df3c060
+[8] poster.sic_accept(taskId="1") -> status=Accepted, tx=0xe4f41f44b17215120f4605b3fecacf4819db9f02b87cdeaa37873a963c042a0f
+[9] poster.sic_read_task(taskId="1") -> status=Accepted
+
+USDC balances (before -> after, delta):
+  poster    10000.000000 ->  9995.000000  (-5.000000)
+  worker        0.000000 ->     4.975000  (+4.975000)
+  treasury      0.000000 ->     0.025000  (+0.025000)
+  escrow        0.000000 ->     0.000000  (+0.000000)
+
+PASS  task Accepted; worker paid 4.975000 USDC; fee 0.025000 USDC; escrow empty.
+PASS  LlamaIndex FunctionTools -> sic-escrow-mcp -> local Anvil completed post -> claim -> submit -> accept.
